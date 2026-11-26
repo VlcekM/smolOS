@@ -1,0 +1,9 @@
+[
+  {
+    "label": "Cargo Run Release",
+    "command": "cargo run --release",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "reveal": "always"
+  }
+]

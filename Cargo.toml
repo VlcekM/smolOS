@@ -1,0 +1,14 @@
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+
+[package]
+name = "smol_os"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+riscv-rt = "0.18"
+rp2350-riscv-linker = "1.0"
