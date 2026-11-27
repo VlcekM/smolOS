@@ -1,4 +1,4 @@
-use crate::mmio;
+use super::mmio;
 use core::sync::atomic::{AtomicBool, Ordering};
 
 const LED_PIN: u8 = 25;
@@ -37,10 +37,10 @@ impl OnboardLed {
             // Let SIO control the pin
             mmio::write_register(GPIO_CTRL, 5); // 5 = FUNCSEL : SIO
 
-            // Configure the electrical pad.
+            // Configure the electrical pad
             mmio::write_register(GPIO_PAD, 0);
 
-            // Enable GPIO 25 as an output.
+            // Enable GPIO 25 as an output
             mmio::write_register(GPIO_OE_SET, LED_MASK);
 
             Self { _private: () }

@@ -1,13 +1,13 @@
 #![no_std]
 #![no_main]
 
-mod mmio;
-mod onboard_led;
-mod reset_manager;
+mod hardware;
 
 use core::panic::PanicInfo;
-use onboard_led::OnboardLed;
-use reset_manager::Peripheral;
+use hardware::{
+    onboard_led::OnboardLed,
+    reset_manager::{self, Peripheral},
+};
 use riscv_rt::entry;
 use rp2350_riscv_linker as _;
 

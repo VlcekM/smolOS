@@ -1,5 +1,5 @@
 //! Peripherals have to be either put into 'reset' or **released** from it to work. They all start in 'reset'.
-use crate::mmio;
+use super::mmio;
 
 #[allow(dead_code)]
 const RESET: usize = 0x40020000;
