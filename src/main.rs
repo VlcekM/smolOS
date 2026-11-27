@@ -5,8 +5,10 @@ mod hardware;
 
 use core::panic::PanicInfo;
 use hardware::{
+    clocks,
     onboard_led::OnboardLed,
     reset_manager::{self, Peripheral},
+    timer,
 };
 use riscv_rt::entry;
 use rp2350_riscv_linker as _;
@@ -22,13 +24,14 @@ fn main() -> ! {
     reset_manager::release(Peripheral::IoBank0);
     reset_manager::release(Peripheral::PadsBank0);
 
+    clocks::init();
+    timer::init();
+
     let mut led = OnboardLed::take().unwrap();
 
     // Flash
     loop {
-        for _ in 1..1_000_000 {
-            core::hint::spin_loop();
-        }
         led.toggle();
+        timer::sleep(500);
     }
 }

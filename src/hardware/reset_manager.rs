@@ -18,6 +18,7 @@ pub enum Peripheral {
     /// Used to control GPIO routing
     IoBank0 = 1 << 6,
     PadsBank0 = 1 << 9,
+    Timer0 = 1 << 23,
 }
 
 pub fn release(peripheral: Peripheral) {
