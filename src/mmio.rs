@@ -1,3 +1,5 @@
+//! Unsafe fns to read/write registers directly
+
 pub unsafe fn read_register(address: usize) -> u32 {
     unsafe { (address as *const u32).read_volatile() }
 }

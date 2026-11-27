@@ -2,8 +2,12 @@
 #![no_main]
 
 mod mmio;
+mod onboard_led;
+mod reset_manager;
 
 use core::panic::PanicInfo;
+use onboard_led::OnboardLed;
+use reset_manager::Peripheral;
 use riscv_rt::entry;
 use rp2350_riscv_linker as _;
 
@@ -14,34 +18,17 @@ fn panic(_info: &PanicInfo) -> ! {
 
 #[entry]
 fn main() -> ! {
-    unsafe {
-        // Release GPIO hardware from reset.
-        let mask = (1 << 6) | (1 << 9);
-        let reset = mmio::read_register(0x40020000);
+    // Release GPIO hardware from reset.
+    reset_manager::release(Peripheral::IoBank0);
+    reset_manager::release(Peripheral::PadsBank0);
 
-        mmio::write_register(0x40020000, reset & !mask);
+    let mut led = OnboardLed::take().unwrap();
 
-        while mmio::read_register(0x40020008) & mask != mask {}
-
-        // Select SIO for GPIO 25.
-        mmio::write_register(0x400280CC, 5);
-
-        // Configure the electrical pad.
-        mmio::write_register(0x40038068, 0);
-
-        // Enable GPIO 25 as an output.
-        mmio::write_register(0xD0000038, 1 << 25);
-
-        // Flash
-        loop {
-            mmio::write_register(0xD0000018, 1 << 25);
-            for _ in 1..1_000_000 {
-                core::hint::spin_loop();
-            }
-            mmio::write_register(0xD0000020, 1 << 25);
-            for _ in 0..1_000_000 {
-                core::hint::spin_loop();
-            }
+    // Flash
+    loop {
+        for _ in 1..1_000_000 {
+            core::hint::spin_loop();
         }
+        led.toggle();
     }
 }
